@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secfure Bank - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-[#363a38] text-white">
+  <!-- Navbar -->
+  <div class="bg-[#363a38] shadow-lg">
+    <div class="main flex justify-center items-center py-4 text-yellow-400">
+      <h1 class="font-bold text-2xl absolute left-4">
+        S<span class="text-sm">E</span>c<span class="text-sm">FURE</span>  B<b class="text-sm">ANK</b>
+      </h1>
+      <ul class="flex space-x-8 text-sm">
+        <a href="index.html" class="hover:scale-110"><li><b>HOME</b></li></a>
+        <a href="#" class="hover:scale-110"><li><b>SERVICES</b></li></a>
+        <a href="#" class="hover:scale-110"><li><b>CONTACT</b></li></a>
+        <a href="#" class="hover:scale-110"><li><b>ABOUT</b></li></a>
+      </ul>
+      
+      <div class="absolute right-8 flex space-x-6 text-sm">
+        <button onclick="logout()" class="hover:scale-110 flex items-center space-x-2">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>LOGOUT</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="max-w-6xl mx-auto p-8">
+    <h1 class="text-4xl font-bold text-center text-yellow-400 mb-10">Banking Dashboard</h1>
+
+  
+    <div class="bg-[#23222268] shadow-2xl rounded-2xl p-6 text-center mb-10">
+      <h2 class="text-2xl font-bold text-yellow-400">Current Balance</h2>
+      <p id="balanceAmount" class="mt-4 text-4xl font-bold text-white">₹0.00</p>
+    </div>
+
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+      
+      <div class="bg-[#23222268] rounded-2xl shadow-2xl p-6 hover:scale-105 transition">
+        <h3 class="text-xl font-bold text-yellow-400 mb-4">Deposit Money</h3>
+        <input id="depositAmount" type="number" placeholder="Enter amount"
+          class="w-full p-3 rounded-lg bg-[#363a38] border border-yellow-500 text-white mb-4">
+        <button onclick="deposit()" class="w-full py-3 border-2 border-yellow-500 rounded-full text-white font-semibold hover:bg-yellow-500 hover:text-black transition">
+           Deposit
+        </button>
+      </div>
+
+      
+      <div class="bg-[#23222268] rounded-2xl shadow-2xl p-6 hover:scale-105 transition">
+        <h3 class="text-xl font-bold text-yellow-400 mb-4">Withdraw Money</h3>
+        <input id="withdrawAmount" type="number" placeholder="Enter amount"
+          class="w-full p-3 rounded-lg bg-[#363a38] border border-yellow-500 text-white mb-4">
+        <button onclick="withdraw()" class="w-full py-3 border-2 border-yellow-500 rounded-full text-white font-semibold hover:bg-yellow-500 hover:text-black transition">
+          Withdraw
+        </button>
+      </div>
+    </div>
+
+  
+    <div class="bg-[#23222268] rounded-2xl shadow-2xl p-6">
+      <h3 class="text-2xl font-bold text-yellow-400 mb-6 text-center">Transaction History</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-300">
+          <thead class="text-xs uppercase bg-[#363a38] text-yellow-400">
+            <tr>
+              <th class="px-6 py-3">Date</th>
+              <th class="px-6 py-3">Type</th>
+              <th class="px-6 py-3">Amount</th>
+              <th class="px-6 py-3">Balance</th>
+            </tr>
+          </thead>
+          <tbody id="transactionHistory">
+            <tr>
+              <td colspan="4" class="text-center py-4">No transactions yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  
+  <footer class="bg-[#363a38] mt-10 text-gray-300">
+    <div class="mx-auto w-full max-w-screen-xl p-6 lg:p-10">
+      <div class="mt-8 border-t border-gray-700 pt-4 flex flex-col md:flex-row items-center justify-between">
+        <span class="text-sm text-gray-400">© 2025 Secfure Bank. All Rights Reserved.</span>
+        <div class="flex mt-3 md:mt-0 space-x-5">
+          <a href="#" class="hover:text-white"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ 
+  <script>
+    let storedData = JSON.parse(localStorage.getItem("userData")) || { balance: 0, transactions: [] };
+
+    function updateBalance() {
+      document.getElementById("balanceAmount").innerHTML = `₹${storedData.balance.toFixed(2)}`;
+      localStorage.setItem("userData", JSON.stringify(storedData));
+    }
+
+    function deposit() {
+      let amount = parseFloat(document.getElementById("depositAmount").value);
+      if (amount > 0) {
+        storedData.balance += amount;
+        storedData.transactions.push({ type: "Deposit", amount, balance: storedData.balance, date: new Date().toLocaleString() });
+        updateBalance();
+        loadHistory();
+        document.getElementById("depositAmount").value = "";
+      }
+    }
+
+    function withdraw() {
+      let amount = parseFloat(document.getElementById("withdrawAmount").value);
+      if (amount > 0 && amount <= storedData.balance) {
+        storedData.balance -= amount;
+        storedData.transactions.push({ type: "Withdraw", amount, balance: storedData.balance, date: new Date().toLocaleString() });
+        updateBalance();
+        loadHistory();
+        document.getElementById("withdrawAmount").value = "";
+      } else {
+        alert("Insufficient balance!");
+      }
+    }
+
+    function loadHistory() {
+      let historyTable = document.getElementById("transactionHistory");
+      if (storedData.transactions.length === 0) {
+        historyTable.innerHTML = '<tr><td colspan="4" class="text-center py-4">No transactions yet</td></tr>';
+      } else {
+        historyTable.innerHTML = storedData.transactions.map(txn => `
+          <tr class="hover:bg-[#363a38] transition">
+            <td class="px-6 py-3">${txn.date}</td>
+            <td class="px-6 py-3">${txn.type}</td>
+            <td class="px-6 py-3">₹${txn.amount.toFixed(2)}</td>
+            <td class="px-6 py-3">₹${txn.balance.toFixed(2)}</td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("userData"); 
+      alert("You have been logged out!");
+      window.location.href = "index.html";
+    }
+
+    window.onload = function () {
+      updateBalance();
+      loadHistory();
+    }
+  </script>
+</body>
+</html> 

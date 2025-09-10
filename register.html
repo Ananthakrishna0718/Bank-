@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secfure Bank - Register</title>
+          <script src="https://cdn.tailwindcss.com"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body class="flex justify-center items-center  bg-[#363a38]">
+    <div class="w-[500px] h-[500px] p-[100px] mt-[150px] bg-[#23222268] justify-center flex items-center rounded-lg">
+        <form action="" class=" text-center">
+            <i class="fa-solid fa-building-columns fa-2xl" style="color:#e6b15dbb;"></i>
+      <h1 class="mx-12 font-bold text-3xl mt-5 text-yellow-400"><b>S<b class="text-sm">E</b>c<b
+            class="text-sm">FURE</b> B</b><b class="text-sm">ANK</b></h1>
+            <p class="text-[#e6b15dbb]">Create an Account for get started</p>
+<div class="space-y-5 mt-5 ">
+        <div><input id="username" class=" h-10 w-[300px] rounded-md p-3 " type="text" placeholder="Username"></div>
+        <div><input id="account" class=" h-10 w-[300px] rounded-md p-3"  type="text" placeholder="Account Number"></div>
+        <div><input id="password" class=" h-10 w-[300px] rounded-md p-3" type="text" placeholder="Password"></div>
+        <button onclick="reg(event)" class="bg-[#f1b24a] w-[300px] h-10  rounded-lg">Register</button>
+        <p class="text-[#e6b15dbb]">Already have an Account ? <a href="login.html" class="text-white text-center">Sign in</a></p>
+        </form>
+        </div>
+    </div>
+
+    <script>
+        function reg(event){
+            event.preventDefault();
+            let Data={
+                name:username.value,
+                Num: account.value,
+                word: password.value
+            }
+            localStorage.setItem('details',JSON.stringify(Data))
+            console.log(Data);
+
+            if(Data.Name==""||Data.Num==""||Data.word==""){
+                alert("Please fill the form")
+            }
+            else{
+                  
+           alert('Registration successfully')
+            window.location.href='login.html'
+            }
+           
+        }
+
+
+
+    </script>
+</body>
+</html>
